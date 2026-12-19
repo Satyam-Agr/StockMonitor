@@ -1,0 +1,35 @@
+{
+  "name": "stock-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:web && wrangler dev",
+    "dev:web": "vite",
+    "dev:poller": "node scripts/dev-telegram-poller.mjs",
+    "build:web": "vite build",
+    "db:migrate:local": "wrangler d1 migrations apply stock-monitor-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply stock-monitor-db --remote",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "hono": "^4.7.0",
+    "jose": "^6.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yahoo-finance2": "^4.0.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250401.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.3.8",
+    "vitest": "^3.1.0",
+    "wrangler": "^4.10.0"
+  }
+}
