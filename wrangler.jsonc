@@ -21,6 +21,6 @@
   "vars": {
     "GEMINI_MODEL": "gemini-2.5-flash",
     "ENABLE_SEARCH_GROUNDING": "true",
-    "TELEGRAM_BOT_USERNAME": "YourStockMonitorBot"
+    "TELEGRAM_BOT_USERNAME": "satyam_stock_monitor_bot"
   }
 }
