@@ -108,7 +108,7 @@ export async function runPreMarketCommittee(
   }
 
   const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
-  const model = env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   const useSearch = (env.ENABLE_SEARCH_GROUNDING ?? 'true').toLowerCase() !== 'false';
 
   let liveCatalystSummary = 'Live search grounding disabled; relying on ticker headlines.';
@@ -116,7 +116,7 @@ export async function runPreMarketCommittee(
 
   if (useSearch) {
     try {
-      const scout = await scoutPreMarketCatalysts(ai, 'gemini-2.5-flash', dossier);
+      const scout = await scoutPreMarketCatalysts(ai, model, dossier);
       liveCatalystSummary = scout.summary;
       sources = scout.sources;
     } catch (err) {
